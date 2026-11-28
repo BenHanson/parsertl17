@@ -53,6 +53,8 @@ namespace parsertl
                 {
                     if (symbol_.front() == '"' && symbol_.back() == '"')
                         map_.insert(token_pair(info_, escape_dquotes(symbol_)));
+                    else if (symbol_ == R"('"')")
+                        map_.insert(token_pair(info_, R"('\"')"));
                     else
                         map_.insert(token_pair(info_, symbol_));
                 }
@@ -62,6 +64,8 @@ namespace parsertl
 
                     if (symbol_.front() == '"' && symbol_.back() == '"')
                         map_iter_->second += escape_dquotes(symbol_);
+                    else if (symbol_ == R"('"')")
+                        map_iter_->second += R"('\"')";
                     else
                         map_iter_->second += symbol_;
                 }
@@ -206,6 +210,8 @@ namespace parsertl
 
                         if (symbol_.front() == '"' && symbol_.back() == '"')
                             stream_ << escape_dquotes(symbol_);
+                        else if (symbol_ == R"('"')")
+                            stream_ << R"('\"')";
                         else
                             stream_ << symbol_;
 
