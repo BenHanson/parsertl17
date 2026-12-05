@@ -183,10 +183,7 @@ namespace parsertl
             std::size_t& index_, ostream& stream_)
         {
             if (lhs_iter_->_rhs._symbols.empty())
-            {
-                stream_ << static_cast<char_type>(' ');
                 empty(stream_);
-            }
             else
             {
                 auto rhs_iter_ = lhs_iter_->_rhs._symbols.cbegin();
@@ -231,14 +228,11 @@ namespace parsertl
 
             if (index_ != static_cast<std::size_t>(~0))
             {
-                const string& lhs_ =
-                    symbols_[terminals_ + lhs_iter_->_lhs];
-
                 stream_ << static_cast<char_type>(' ') <<
                     static_cast<char_type>('"') <<
                     static_cast<char_type>('\n');
                 lhs_iter_ = grammar_.cbegin() + index_;
-                stream_ << string(lhs_.size(), static_cast<char_type>(' ')) <<
+                stream_ << string(4, static_cast<char_type>(' ')) <<
                     static_cast<char_type>('"') <<
                     static_cast<char_type>('|') <<
                     static_cast<char_type>(' ');
